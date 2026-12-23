@@ -8,29 +8,21 @@ app_file: app.py
 pinned: false
 ---
 
-# 🎨 Dominant Colors: Image & Video Palette Extractor
+# 🎨 Dominant Colors
 
-**Drop in a photo or a video clip, get back the handful of colors that define it.**
-A small web app that turns any image or video into a clean color palette and a table of HEX, RGB and percentage values.
+**Which few colors make up this picture?** Drop in a photo or a short video and get its palette, with the exact HEX and RGB values and how much of the frame each color covers.
 
-**[▶ Try the live demo on Hugging Face](https://huggingface.co/spaces/yegermaster/Dominant_Colors)**
+<p align="center">
+  <a href="https://huggingface.co/spaces/yegermaster/Dominant_Colors"><img src="https://img.shields.io/badge/%E2%96%B6%20Try%20it%20live-Hugging%20Face-f2a65a?style=for-the-badge" alt="Try it live"/></a>
+</p>
 
-![Palette extracted from an image](barney_img.png)
+<p align="center"><img src="assets/app.jpg" alt="The app: an image, its five dominant colors and their values" width="720"/></p>
 
----
+| 1 · Drop in | 2 · Cluster | 3 · Read it |
+|---|---|---|
+| A photo or a video (the app samples frames across the clip). | K-Means groups similar pixels; each group's center is one dominant color. | A palette bar plus a table of HEX, RGB and percentage, ready to copy. |
 
-## Why I built it
-
-Designers, video editors and curious people often want to know *"what is the color mood of this shot?"*. Eyedropper tools give you one pixel at a time. This app answers the real question in one click: which few colors make up most of what you see, and in what proportion.
-
-## What it does
-
-| | |
-|---|---|
-| **Images** | Upload any picture and get its top colors, ranked by how much of the image they cover. |
-| **Videos** | Samples frames across the clip and builds one palette for the whole video. |
-| **Tunable** | Choose how many colors (K), how much to downsample, how often to sample frames, and whether to ignore near-black and near-white pixels. |
-| **Two outputs** | A ready-to-share palette bar, plus a table with HEX, RGB and share of the image. |
+**Who it's for:** designers, video editors and anyone asking *"what is the color mood of this shot?"*. An eyedropper gives you one pixel; this gives you the whole picture's answer in one click.
 
 ## How it works
 

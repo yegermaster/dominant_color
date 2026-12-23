@@ -7,9 +7,9 @@ import gradio as gr
 def build_demo(process_image, process_video):
     demo_title = "Dominant Colors – Image & Video"
     demo_description = (
-        "# Dominant Colors – Image & Video\n"
-        "Upload an image **or** a video to extract the top dominant colors. "
-        "You will receive both a palette visualization and a table of HEX/RGB values with percentages."
+        "# 🎨 Dominant Colors\n"
+        "**Which few colors make up this picture?** Drop in a photo or a short video, or tap an example below. "
+        "You get a palette and the exact HEX and RGB values, with how much of the frame each one covers."
     )
 
     with gr.Blocks(title=demo_title, theme=gr.themes.Soft()) as demo:
@@ -25,7 +25,8 @@ def build_demo(process_image, process_video):
                     sample_img = gr.Slider(100, 1024, value=400, step=10, label="Downsample max side (px)")
                     excl_img = gr.Checkbox(value=True, label="Exclude near-black/near-white")
                     labels_img = gr.Checkbox(value=True, label="Show labels on palette")
-                run_img = gr.Button("Analyze Image")
+                gr.Examples(examples=["examples/example1.jpg", "examples/example2.jpg"], inputs=[image_in], label="Or try an example")
+                run_img = gr.Button("Find the colors", variant="primary")
                 palette_img = gr.Image(type="filepath", label="Palette", interactive=False)
                 table_img = gr.Dataframe(headers=["hex", "rgb", "percent"], label="Colors", interactive=False)
 
@@ -47,7 +48,7 @@ def build_demo(process_image, process_video):
                     limit_vid = gr.Slider(10, 1000, value=300, step=10, label="Max sampled frames")
                     excl_vid = gr.Checkbox(value=True, label="Exclude near-black/near-white")
                     labels_vid = gr.Checkbox(value=True, label="Show labels on palette")
-                run_vid = gr.Button("Analyze Video")
+                run_vid = gr.Button("Find the colors", variant="primary")
                 palette_vid = gr.Image(type="filepath", label="Palette", interactive=False)
                 table_vid = gr.Dataframe(headers=["hex", "rgb", "percent"], label="Colors", interactive=False)
 

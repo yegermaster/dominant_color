@@ -158,7 +158,10 @@ def render_palette(
 
     if show_labels and colors:
         try:
-            font = ImageFont.load_default()
+            try:
+                font = ImageFont.load_default(size=15)
+            except TypeError:  # Pillow < 10.1
+                font = ImageFont.load_default()
         except Exception:
             font = None
         pad = 8
@@ -166,12 +169,12 @@ def render_palette(
         for c in colors:
             pct = max(0.0, float(c.get("percent", 0.0)))
             w = int(round((pct / total) * width))
-            label = f'{c["hex"]} • {pct:.1f}%'
+            label = f'{pct:.0f}%\n{c["hex"]}'
             r, g, b = c["rgb"]
             luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
             text_color = (0, 0, 0) if luminance > 160 else (255, 255, 255)
             if w >= 90:
-                draw.text((x + pad, height // 2 - 6), label, fill=text_color, font=font)
+                draw.text((x + pad, height // 2 - 18), label, fill=text_color, font=font)
             x += w
 
     if outfile:
