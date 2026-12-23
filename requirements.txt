@@ -1,9 +1,9 @@
 # requirements.txt
-# Dependencies pinned for stable deployment on free hosting environments
-gradio>=4.44.0
+# Works on Python 3.13 (Hugging Face Spaces default)
+gradio>=5.0
 pillow>=10.3.0
-numpy<2.0
-scikit-learn==1.4.2
-opencv-python-headless>=4.8.1.78
+numpy>=1.26
+scikit-learn>=1.5
+opencv-python-headless>=4.10
 pandas>=2.2.2
-matplotlib>=3.8.0
+matplotlib>=3.8
