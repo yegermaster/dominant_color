@@ -227,3 +227,7 @@ deff
 dominant_color.scrub.git/
 
 dominant_color/
+
+# Keep README and example images
+!assets/*.webp
+!examples/*.webp

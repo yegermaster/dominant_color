@@ -16,7 +16,7 @@ pinned: false
   <a href="https://huggingface.co/spaces/yegermaster/Dominant_Colors"><img src="https://img.shields.io/badge/%E2%96%B6%20Try%20it%20live-Hugging%20Face-f2a65a?style=for-the-badge" alt="Try it live"/></a>
 </p>
 
-<p align="center"><img src="assets/app.jpg" alt="The app: an image, its five dominant colors and their values" width="720"/></p>
+<p align="center"><img src="assets/app.webp" alt="The app: an image, its five dominant colors and their values" width="720"/></p>
 
 | 1 · Drop in | 2 · Cluster | 3 · Read it |
 |---|---|---|

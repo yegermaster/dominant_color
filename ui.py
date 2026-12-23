@@ -25,7 +25,7 @@ def build_demo(process_image, process_video):
                     sample_img = gr.Slider(100, 1024, value=400, step=10, label="Downsample max side (px)")
                     excl_img = gr.Checkbox(value=True, label="Exclude near-black/near-white")
                     labels_img = gr.Checkbox(value=True, label="Show labels on palette")
-                gr.Examples(examples=["examples/example1.jpg", "examples/example2.jpg"], inputs=[image_in], label="Or try an example")
+                gr.Examples(examples=["examples/example1.webp", "examples/example2.webp"], inputs=[image_in], label="Or try an example")
                 run_img = gr.Button("Find the colors", variant="primary")
                 palette_img = gr.Image(type="filepath", label="Palette", interactive=False)
                 table_img = gr.Dataframe(headers=["hex", "rgb", "percent"], label="Colors", interactive=False)
